@@ -283,7 +283,7 @@ pytest tests/
 BSc (Hons) Computing, CINEC Campus | University of Wolverhampton
 
 - GitHub: [@anujith-prabhashaka](https://github.com/anujith-prabhashaka)
-- LinkedIn: *(add your LinkedIn profile link here)*
+- LinkedIn: (www.linkedin.com/in/anujith-thennakoon)
 
 ## License
 
