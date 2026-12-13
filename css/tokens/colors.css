@@ -1,0 +1,100 @@
+/* ============================================================
+   SkillBridge — Color System
+   Base palette + semantic aliases. Light theme is default.
+   ============================================================ */
+:root {
+  /* --- Brand: Signal Blue (primary) --- */
+  --blue-50:  #eef2ff;
+  --blue-100: #dee6ff;
+  --blue-200: #bcccff;
+  --blue-300: #92aaff;
+  --blue-400: #6685ff;
+  --blue-500: #3f66ff;
+  --blue-600: #2b59ff;  /* core brand */
+  --blue-700: #1e43d8;
+  --blue-800: #1a37aa;
+  --blue-900: #172e83;
+
+  /* --- Ink: deep navy (surfaces / text) --- */
+  --ink-950: #070d24;
+  --ink-900: #0b1533;
+  --ink-800: #111d44;
+  --ink-700: #1b2a5c;
+  --ink-600: #26386f;
+
+  /* --- Accent: Aqua (data, success-forward, highlights) --- */
+  --aqua-50:  #e6fbf6;
+  --aqua-300: #6ee7d0;
+  --aqua-500: #12cdb0;
+  --aqua-600: #0da892;
+  --aqua-700: #0b8676;
+
+  /* --- Highlight: Gold (sparing, awards / accents) --- */
+  --gold-300: #ffd88a;
+  --gold-500: #ffb84d;
+  --gold-600: #f59e0b;
+
+  /* --- Neutrals: cool slate --- */
+  --slate-0:   #ffffff;
+  --slate-50:  #f7f9fc;
+  --slate-100: #eef1f7;
+  --slate-200: #e1e7f0;
+  --slate-300: #cbd3e1;
+  --slate-400: #97a2b8;
+  --slate-500: #667085;
+  --slate-600: #48526b;
+  --slate-700: #333c52;
+  --slate-800: #1f2637;
+  --slate-900: #0e1220;
+
+  /* --- Semantic status --- */
+  --green-500: #16a34a;
+  --green-50:  #e9f7ee;
+  --amber-500: #f59e0b;
+  --amber-50:  #fdf3e0;
+  --red-500:   #e5484d;
+  --red-50:    #fdeaea;
+
+  /* ===== Semantic aliases ===== */
+  --brand:          var(--blue-600);
+  --brand-hover:    var(--blue-700);
+  --brand-active:   var(--blue-800);
+  --brand-subtle:   var(--blue-50);
+  --accent:         var(--aqua-500);
+  --accent-hover:   var(--aqua-600);
+  --accent-subtle:  var(--aqua-50);
+  --highlight:      var(--gold-500);
+
+  --text-primary:   var(--ink-900);
+  --text-secondary: var(--slate-600);
+  --text-muted:     var(--slate-500);
+  --text-inverse:   var(--slate-0);
+  --text-brand:     var(--blue-600);
+  --text-on-brand:  #ffffff;
+
+  --surface-page:   var(--slate-50);
+  --surface-card:   var(--slate-0);
+  --surface-raised: var(--slate-0);
+  --surface-sunken: var(--slate-100);
+  --surface-ink:    var(--ink-900);
+  --surface-ink-2:  var(--ink-800);
+
+  --border-subtle:  var(--slate-100);
+  --border-default: var(--slate-200);
+  --border-strong:  var(--slate-300);
+  --border-brand:   var(--blue-600);
+
+  --status-success: var(--green-500);
+  --status-success-bg: var(--green-50);
+  --status-warning: var(--amber-500);
+  --status-warning-bg: var(--amber-50);
+  --status-error:   var(--red-500);
+  --status-error-bg: var(--red-50);
+  --status-info:    var(--blue-600);
+  --status-info-bg: var(--blue-50);
+
+  /* Gradients — used sparingly for hero / brand moments */
+  --gradient-brand: linear-gradient(120deg, var(--blue-600) 0%, var(--aqua-500) 100%);
+  --gradient-ink:   linear-gradient(155deg, var(--ink-800) 0%, var(--ink-950) 100%);
+  --gradient-halo:  radial-gradient(120% 120% at 80% 0%, rgba(43,89,255,.18) 0%, rgba(18,205,176,.08) 40%, transparent 70%); /* @kind other */
+}

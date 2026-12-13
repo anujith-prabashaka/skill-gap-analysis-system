@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillBridge — Admin</title>
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/components.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  .sb-nav-item.admin.active { box-shadow: inset 3px 0 0 var(--gold-500); }
+  .flag-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: var(--radius-md); background: var(--surface-sunken); }
+  .flag-icon { width: 34px; height: 34px; border-radius: var(--radius-sm); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .bar-chart { display: flex; align-items: flex-end; gap: 18px; height: 180px; padding: 0 4px; }
+  .bar-chart .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .bar-chart .bar { width: 100%; max-width: 46px; background: var(--gradient-brand); border-radius: var(--radius-sm) var(--radius-sm) 0 0; transition: height 1s var(--ease-emph); }
+  .user-table-row { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.2fr 90px; gap: 12px; padding: 14px 20px; align-items: center; border-bottom: 1px solid var(--border-subtle); }
+  .user-table-head { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.2fr 90px; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border-default); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--text-muted); }
+  .mod-card-actions { display: flex; gap: 10px; margin-top: 16px; justify-content: flex-end; border-top: 1px solid var(--border-subtle); padding-top: 14px; }
+</style>
+</head>
+<body>
+
+<div class="sb-shell">
+  <aside class="sb-sidebar">
+    <div class="sb-sidebar-brand" style="padding-bottom:6px;">Skill<span class="accent">Bridge</span></div>
+    <span class="sb-badge sb-badge-gold sb-badge-solid sb-sidebar-badge">Admin console</span>
+    <nav class="sb-nav" id="mainNav">
+      <button class="sb-nav-item admin active" data-view="overview"><i data-lucide="layout-dashboard"></i><span class="label">Overview</span></button>
+      <button class="sb-nav-item admin" data-view="users"><i data-lucide="users"></i><span class="label">Manage users</span></button>
+      <button class="sb-nav-item admin" data-view="moderation"><i data-lucide="shield-alert"></i><span class="label">Moderation</span></button>
+    </nav>
+    <div class="sb-mt-auto" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--radius-lg);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);">
+      <div class="sb-avatar sb-avatar-gold" style="width:36px;height:36px;font-size:13px;">AD</div>
+      <div style="min-width:0;"><div style="font-weight:700;font-size:13px;">Platform Admin</div><div style="font-size:11px;color:rgba(255,255,255,.6);">Full access</div></div>
+    </div>
+    <button class="sb-sidebar-signout" id="signOutBtn"><i data-lucide="log-out" style="width:18px;height:18px"></i><span>Sign out</span></button>
+  </aside>
+
+  <div class="sb-main">
+    <header class="sb-topbar">
+      <div class="sb-topbar-title"><h1 id="viewTitle">Platform overview</h1><p id="viewSubtitle">Students, companies, and activity.</p></div>
+      <button class="sb-icon-btn sb-icon-btn-secondary"><i data-lucide="bell" style="width:18px;height:18px"></i></button>
+      <div class="sb-avatar sb-avatar-gold sb-avatar-ring" style="width:40px;height:40px;font-size:15px;">AD</div>
+    </header>
+
+    <main class="sb-content">
+
+      <!-- OVERVIEW -->
+      <section class="sb-view" data-view-panel="overview">
+        <div class="sb-grid-4" id="overviewStats"></div>
+        <div class="sb-grid-1_5">
+          <div class="sb-card sb-card-raised">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+              <h3 style="font-size:var(--text-lg);font-weight:700;">Posting sources</h3>
+              <span class="sb-badge sb-badge-brand">Local vs. Adzuna</span>
+            </div>
+            <div class="bar-chart" id="activityChart"></div>
+          </div>
+          <div class="sb-card sb-card-raised">
+            <h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:16px;">Needs attention</h3>
+            <div style="display:flex;flex-direction:column;gap:12px;" id="flagsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section class="sb-view" data-view-panel="users" hidden style="max-width:1040px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div class="sb-tabs sb-tabs-pill" id="userTabs">
+            <button class="sb-tab sb-tab-active" data-tab-value="all">All</button>
+            <button class="sb-tab" data-tab-value="student">Students</button>
+            <button class="sb-tab" data-tab-value="company">Companies</button>
+          </div>
+          <div style="width:260px;">
+            <span class="sb-field-wrap"><span class="sb-field-icon"><i data-lucide="search" style="width:16px;height:16px"></i></span>
+              <input type="text" id="userSearchInput" placeholder="Search users…" /></span>
+          </div>
+        </div>
+        <div class="sb-card sb-card-raised sb-card-none" style="margin-top:18px;">
+          <div class="user-table-head"><span>User</span><span>Role</span><span>Org</span><span>Status</span><span style="text-align:right;">Actions</span></div>
+          <div id="usersTableBody"></div>
+        </div>
+      </section>
+
+      <!-- MODERATION -->
+      <section class="sb-view" data-view-panel="moderation" hidden style="max-width:940px;">
+        <div class="sb-tabs sb-tabs-pill" id="modTabs">
+          <button class="sb-tab sb-tab-active" data-tab-value="pending">Pending</button>
+          <button class="sb-tab" data-tab-value="approved">Approved</button>
+          <button class="sb-tab" data-tab-value="rejected">Rejected</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:18px;" id="moderationList"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="../js/ui.js"></script>
+<script type="module" src="../js/admin.js"></script>
+</body>
+</html>

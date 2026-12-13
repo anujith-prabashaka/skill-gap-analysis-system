@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillBridge — Sign in</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/components.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; }
+  .sb-auth-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; font-family: var(--font-body); }
+  .sb-auth-brand { position: relative; overflow: hidden; background: var(--gradient-ink); color: #fff; padding: 56px; display: flex; flex-direction: column; }
+  .sb-auth-brand .halo { position: absolute; inset: 0; background: var(--gradient-halo); }
+  .sb-auth-brand-inner { position: relative; display: flex; flex-direction: column; height: 100%; }
+  .sb-auth-brand h1 { color: #fff; font-size: var(--text-4xl); line-height: 1.08; max-width: 420px; }
+  .sb-auth-brand p.sub { color: rgba(255,255,255,.75); font-size: var(--text-lg); max-width: 400px; margin-top: 16px; line-height: 1.55; }
+  .sb-auth-brand-stats { display: flex; gap: 30px; margin-top: 34px; }
+  .sb-auth-brand-stats .n { font-family: var(--font-mono); font-weight: 600; font-size: 26px; color: var(--aqua-500); }
+  .sb-auth-brand-stats .l { font-size: 13px; color: rgba(255,255,255,.6); }
+  .sb-auth-form-panel { display: flex; align-items: center; justify-content: center; padding: 40px; background: var(--surface-page); overflow: auto; }
+  .sb-auth-form-panel .inner { width: 100%; max-width: 420px; }
+  .sb-role-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+  .sb-role-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 14px 8px; cursor: pointer;
+    border-radius: var(--radius-md); text-align: center; border: 1.5px solid var(--border-default);
+    background: var(--surface-card); transition: all var(--dur-base) var(--ease-out);
+  }
+  .sb-role-btn.on { border-color: var(--brand); background: var(--brand-subtle); box-shadow: var(--ring-brand); }
+  .sb-role-btn span.lbl { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+  .sb-role-btn.on span.lbl { color: var(--brand); }
+  .sb-role-btn svg, .sb-role-btn i { width: 20px; height: 20px; color: var(--text-muted); }
+  .sb-role-btn.on i { color: var(--brand); }
+  .sb-auth-fields { display: flex; flex-direction: column; gap: 14px; }
+  .sb-auth-error { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--status-error-bg); color: var(--status-error); font-size: 13px; display: none; }
+  .sb-auth-error.show { display: block; }
+  @media (max-width: 900px) { .sb-auth-grid { grid-template-columns: 1fr; } .sb-auth-brand { display: none; } }
+</style>
+</head>
+<body>
+<div class="sb-auth-grid">
+
+  <div class="sb-auth-brand">
+    <div class="halo"></div>
+    <div class="sb-auth-brand-inner">
+      <span style="font-family:var(--font-display);font-weight:800;font-size:26px;letter-spacing:-0.03em;">Skill<span style="color:var(--aqua-500)">Bridge</span></span>
+      <div style="margin:auto 0;">
+        <span class="sb-badge sb-badge-accent sb-badge-solid" style="margin-bottom:22px;">AI skill-gap analysis</span>
+        <h1>Bridge the gap between campus and career.</h1>
+        <p class="sub">Matching Sri Lanka's IT undergraduates to the internships they're truly ready for.</p>
+        <div class="sb-auth-brand-stats">
+          <div><div class="n">12k+</div><div class="l">students</div></div>
+          <div><div class="n">480+</div><div class="l">roles</div></div>
+          <div><div class="n">92%</div><div class="l">match</div></div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:rgba(255,255,255,.5)">Secured by Firebase Authentication</div>
+    </div>
+  </div>
+
+  <div class="sb-auth-form-panel">
+    <div class="inner">
+      <h2 id="formTitle" style="font-size:var(--text-2xl);margin-bottom:4px;">Welcome back</h2>
+      <p id="formSubtitle" style="color:var(--text-muted);font-size:14px;margin-top:0;margin-bottom:22px;">Sign in to continue to SkillBridge.</p>
+
+      <div class="sb-role-grid" id="roleGrid">
+        <button type="button" class="sb-role-btn on" data-role="student"><i data-lucide="graduation-cap"></i><span class="lbl">Student</span></button>
+        <button type="button" class="sb-role-btn" data-role="company"><i data-lucide="building-2"></i><span class="lbl">Company</span></button>
+        <button type="button" class="sb-role-btn" data-role="admin"><i data-lucide="shield-check"></i><span class="lbl">Admin</span></button>
+      </div>
+
+      <form id="authForm" class="sb-auth-fields">
+        <label class="sb-field">
+          <span class="sb-field-label">Email</span>
+          <span class="sb-field-wrap"><span class="sb-field-icon"><i data-lucide="mail" style="width:17px;height:17px"></i></span>
+            <input type="email" id="emailInput" placeholder="you@campus.lk" required />
+          </span>
+        </label>
+        <label class="sb-field">
+          <span class="sb-field-label">Password</span>
+          <span class="sb-field-wrap"><span class="sb-field-icon"><i data-lucide="lock" style="width:17px;height:17px"></i></span>
+            <input type="password" id="passwordInput" placeholder="••••••••" required minlength="6" />
+          </span>
+        </label>
+        <p id="registerHint" style="display:none;font-size:13px;color:var(--text-muted);margin:-6px 0 0;">You'll add your name, education, and other details after you sign in, on the Profile page.</p>
+
+        <div class="sb-auth-error" id="authError"></div>
+        <div class="sb-auth-error" id="authInfo" style="background:var(--status-success-bg);color:var(--green-500);"></div>
+
+        <button type="submit" class="sb-btn sb-btn-primary sb-btn-lg sb-btn-full" id="submitBtn" style="margin-top:8px;">
+          <span id="submitLabel">Sign in as student</span>
+          <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+        </button>
+      </form>
+
+      <div style="text-align:center;margin-top:18px;font-size:14px;color:var(--text-muted);">
+        <span id="switchPrompt">Don't have an account? </span>
+        <a href="#" id="switchModeLink" style="font-weight:700;">Register</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { registerUser, loginUser } from "./js/data-service.js";
+  const PORTAL_PATH = { student: "student/index.html", company: "company/index.html", admin: "admin/index.html" };
+
+  let mode = "login";
+  let role = "student";
+
+  const $ = (id) => document.getElementById(id);
+  const roleGrid = $("roleGrid");
+  const formTitle = $("formTitle"), formSubtitle = $("formSubtitle");
+  const submitLabel = $("submitLabel"), switchPrompt = $("switchPrompt"), switchModeLink = $("switchModeLink");
+  const authError = $("authError"), authInfo = $("authInfo"), registerHint = $("registerHint");
+
+  function updateRolePlaceholders() {
+    $("emailInput").placeholder = role === "company" ? "you@company.lk" : role === "admin" ? "admin@skillbridge.lk" : "you@campus.lk";
+  }
+
+  function render() {
+    const isReg = mode === "register";
+    formTitle.textContent = isReg ? "Create your account" : "Welcome back";
+    formSubtitle.textContent = isReg ? "Choose your role to get started." : "Sign in to continue to SkillBridge.";
+    registerHint.style.display = isReg ? "block" : "none";
+    submitLabel.textContent = isReg ? `Create ${role} account` : `Sign in as ${role}`;
+    switchPrompt.textContent = isReg ? "Already have an account? " : "Don't have an account? ";
+    switchModeLink.textContent = isReg ? "Sign in" : "Register";
+    // Admin accounts are provisioned separately (e.g. directly in Firestore), not self-registered.
+    roleGrid.querySelector('[data-role="admin"]').style.display = isReg ? "none" : "flex";
+    if (isReg && role === "admin") { role = "student"; setActiveRole(); }
+    updateRolePlaceholders();
+    authError.classList.remove("show");
+    authInfo.classList.remove("show");
+  }
+
+  function setActiveRole() {
+    roleGrid.querySelectorAll(".sb-role-btn").forEach((b) => b.classList.toggle("on", b.dataset.role === role));
+  }
+
+  roleGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".sb-role-btn");
+    if (!btn) return;
+    role = btn.dataset.role;
+    setActiveRole();
+    render();
+  });
+
+  switchModeLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    mode = mode === "login" ? "register" : "login";
+    render();
+  });
+
+  $("authForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    authError.classList.remove("show");
+    authInfo.classList.remove("show");
+    const submitBtn = $("submitBtn");
+    submitBtn.disabled = true;
+    const email = $("emailInput").value.trim();
+    const password = $("passwordInput").value;
+    try {
+      if (mode === "register") {
+        await registerUser(email, password, role);
+        mode = "login";
+        render();
+        authInfo.textContent = "Account created! Check your inbox (and spam folder) for a verification email, then log in below.";
+        authInfo.classList.add("show");
+        submitBtn.disabled = false;
+      } else {
+        const user = await loginUser(email, password);
+        if (user.role !== role) {
+          throw new Error(`This account is registered as ${user.role}, not ${role}.`);
+        }
+        window.location.href = PORTAL_PATH[user.role];
+      }
+    } catch (err) {
+      authError.textContent = friendlyError(err);
+      authError.classList.add("show");
+      submitBtn.disabled = false;
+    }
+  });
+
+  function friendlyError(err) {
+    const code = err && err.code;
+    if (code === "auth/email-already-in-use") return "This email address is already registered.";
+    if (code === "auth/invalid-credential" || code === "auth/wrong-password") return "Incorrect email or password.";
+    if (code === "auth/user-not-found") return "Incorrect email or password.";
+    if (code === "auth/weak-password") return "Password must be at least 6 characters.";
+    if (err && err.message === "Invalid credentials") return "Incorrect email or password.";
+    if (err && err.message === "Email already exists") return "This email address is already registered.";
+    if (code === "permission-denied" || /insufficient permissions/i.test(err && err.message || "")) {
+      return "Firestore blocked this request (permission-denied). Check Firebase Console → Firestore Database → Rules — they need to allow the USERS/STUDENT/COMPANY collections, not just the old profiles/jobs/applications ones.";
+    }
+    return err && err.message ? err.message : "Something went wrong. Please try again.";
+  }
+
+  render();
+  window.lucide && lucide.createIcons();
+  setTimeout(() => window.lucide && lucide.createIcons(), 60);
+</script>
+</body>
+</html>

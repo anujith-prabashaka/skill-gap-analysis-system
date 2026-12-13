@@ -1,0 +1,41 @@
+/* ============================================================
+   SkillBridge — Base element defaults & helpers.
+   Light-touch: sets body type + link colors. No resets that
+   would surprise consumers.
+   ============================================================ */
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--surface-page);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  margin: 0;
+}
+
+a {
+  color: var(--text-brand);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+a:hover { color: var(--brand-hover); }
+
+::selection { background: rgba(43,89,255,.16); }
+
+.sb-eyebrow {
+  font-family: var(--font-body);
+  font-weight: var(--fw-bold);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-brand);
+}
+.sb-mono { font-family: var(--font-mono); }

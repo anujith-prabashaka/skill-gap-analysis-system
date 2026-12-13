@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillBridge — Know exactly where you stand</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/components.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  body { background: var(--surface-page); }
+  .sb-nav-bar {
+    position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 24px;
+    padding: 16px 40px; background: var(--glass-bg); backdrop-filter: var(--blur-panel);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .sb-nav-links { display: flex; gap: 26px; margin-left: 20px; }
+  .sb-nav-links a { color: var(--text-secondary); font-size: 14px; font-weight: 600; }
+  .sb-hero { position: relative; overflow: hidden; padding: 80px 40px 90px; }
+  .sb-hero-halo { position: absolute; inset: 0; background: var(--gradient-halo); pointer-events: none; }
+  .sb-hero-grid { position: relative; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: center; }
+  .sb-hero-title { font-size: var(--text-5xl); line-height: 1.02; letter-spacing: -0.03em; margin-bottom: 20px; }
+  .sb-hero-title .grad { background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sb-hero-sub { font-size: var(--text-lg); color: var(--text-secondary); max-width: 520px; line-height: 1.55; margin-bottom: 30px; }
+  .sb-hero-ctas { display: flex; gap: 12px; margin-bottom: 30px; }
+  .sb-hero-stats { display: flex; gap: 26px; }
+  .sb-hero-stats .n { font-family: var(--font-mono); font-weight: 600; font-size: 24px; color: var(--ink-900); }
+  .sb-hero-stats .l { font-size: 13px; color: var(--text-muted); }
+  section.sb-section { padding: 70px 40px; max-width: 1200px; margin: 0 auto; }
+  .sb-section-head { text-align: center; margin-bottom: 46px; }
+  .sb-section-head h2 { font-size: var(--text-3xl); margin-top: 10px; }
+  .sb-step-num { font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+  .sb-step-icon { display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: var(--radius-lg); background: var(--gradient-brand); color: #fff; margin-bottom: 18px; }
+  .sb-stats-band { padding: 30px 40px; max-width: 1200px; margin: 0 auto; }
+  .sb-stats-band .sb-grid-4 > div { display: flex; flex-direction: column; gap: 8px; }
+  .sb-stats-band svg { width: 22px; height: 22px; color: var(--aqua-500); }
+  .sb-stats-band .n { font-family: var(--font-display); font-weight: 800; font-size: var(--text-3xl); color: #fff; }
+  .sb-stats-band .l { color: rgba(255,255,255,.7); font-size: 14px; }
+  .sb-feat { padding: 24px; border-radius: var(--radius-lg); background: var(--surface-card); border: 1px solid var(--border-subtle); height: 100%; }
+  .sb-feat-icon { width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--brand-subtle); color: var(--brand); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .sb-feat h3 { font-size: var(--text-lg); margin-bottom: 6px; }
+  .sb-feat p { color: var(--text-secondary); margin: 0; line-height: 1.5; font-size: 15px; }
+  .sb-cta-band { position: relative; overflow: hidden; border-radius: var(--radius-xl); background: var(--gradient-brand); padding: 56px 48px; text-align: center; box-shadow: var(--shadow-brand); }
+  .sb-cta-band h2 { color: #fff; font-size: var(--text-4xl); margin-bottom: 14px; }
+  .sb-cta-band p { color: rgba(255,255,255,.9); font-size: var(--text-lg); max-width: 520px; margin: 0 auto 26px; }
+  footer.sb-footer { background: var(--gradient-ink); color: rgba(255,255,255,.7); padding: 48px 40px; }
+  .sb-footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+  .sb-footer-brand { font-family: var(--font-display); font-weight: 800; font-size: 20px; color: #fff; }
+  .sb-footer-cols { display: flex; gap: 56px; }
+  .sb-footer-cols h4 { color: #fff; font-weight: 700; margin-bottom: 12px; font-size: 14px; }
+  .sb-footer-cols div.item { font-size: 14px; margin-bottom: 8px; }
+  .sb-footer-cols a { color: rgba(255,255,255,.7); }
+  .sb-reveal { opacity: 0; transform: translateY(26px); transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+  .sb-reveal.shown { opacity: 1; transform: none; }
+  @media (max-width: 900px) { .sb-hero-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="sb-nav-bar">
+  <span style="font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:-0.03em;">Skill<span style="color:var(--brand)">Bridge</span></span>
+  <nav class="sb-nav-links">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#how">For students</a>
+    <a href="#how">Employers</a>
+  </nav>
+  <div style="margin-left:auto;display:flex;gap:10px;align-items:center;">
+    <a class="sb-btn sb-btn-ghost sb-btn-sm" href="auth.html">Sign in</a>
+    <a class="sb-btn sb-btn-primary sb-btn-sm" href="auth.html">Get started <i data-lucide="arrow-right" style="width:16px;height:16px"></i></a>
+  </div>
+</header>
+
+<section class="sb-hero">
+  <div class="sb-hero-halo"></div>
+  <div class="sb-hero-grid">
+    <div>
+      <span class="sb-badge sb-badge-brand" style="margin-bottom:20px;"><span class="sb-dot"></span>Built for IT undergraduates in Sri Lanka</span>
+      <h1 class="sb-hero-title">Know exactly where you stand — <span class="grad">and where to go next.</span></h1>
+      <p class="sb-hero-sub">SkillBridge reads your skills, finds your gaps against real industry demand, and matches you to internships you're ready for.</p>
+      <div class="sb-hero-ctas">
+        <a class="sb-btn sb-btn-gradient sb-btn-lg" href="auth.html"><i data-lucide="sparkles" style="width:19px;height:19px"></i>Analyze my skills</a>
+        <button class="sb-btn sb-btn-secondary sb-btn-lg"><i data-lucide="play" style="width:17px;height:17px"></i>Watch demo</button>
+      </div>
+      <div class="sb-hero-stats">
+        <div><div class="n">12k+</div><div class="l">students</div></div>
+        <div><div class="n">480+</div><div class="l">partner roles</div></div>
+        <div><div class="n">92%</div><div class="l">match accuracy</div></div>
+      </div>
+    </div>
+    <div class="sb-reveal" id="heroCard">
+      <div class="sb-card sb-card-raised sb-card-lg" style="box-shadow:var(--shadow-xl)">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px;" id="heroRing"></div>
+        <div style="display:flex;flex-direction:column;gap:12px;" id="heroBars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sb-section" id="how">
+  <div class="sb-section-head sb-reveal">
+    <span class="sb-eyebrow">How it works</span>
+    <h2>From "am I ready?" to hired, in three steps.</h2>
+  </div>
+  <div class="sb-grid-3">
+    <div class="sb-card sb-card-raised sb-card-lg sb-card-interactive sb-reveal">
+      <div class="sb-step-icon"><i data-lucide="scan-line" style="width:24px;height:24px"></i></div>
+      <div class="sb-step-num">01</div>
+      <h3 style="font-size:var(--text-xl);margin-bottom:8px;">Analyze</h3>
+      <p style="color:var(--text-secondary);line-height:1.55;margin:0;">Upload your CV — our AI benchmarks you against live job requirements.</p>
+    </div>
+    <div class="sb-card sb-card-raised sb-card-lg sb-card-interactive sb-reveal">
+      <div class="sb-step-icon"><i data-lucide="target" style="width:24px;height:24px"></i></div>
+      <div class="sb-step-num">02</div>
+      <h3 style="font-size:var(--text-xl);margin-bottom:8px;">See the gap</h3>
+      <p style="color:var(--text-secondary);line-height:1.55;margin:0;">A clear, visual report shows exactly which skills stand between you and your target role.</p>
+    </div>
+    <div class="sb-card sb-card-raised sb-card-lg sb-card-interactive sb-reveal">
+      <div class="sb-step-icon"><i data-lucide="briefcase" style="width:24px;height:24px"></i></div>
+      <div class="sb-step-num">03</div>
+      <h3 style="font-size:var(--text-xl);margin-bottom:8px;">Get matched</h3>
+      <p style="color:var(--text-secondary);line-height:1.55;margin:0;">Apply to internships ranked by how ready you are, right now.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sb-stats-band">
+  <div class="sb-card sb-card-ink sb-card-lg sb-reveal">
+    <div class="sb-grid-4">
+      <div><i data-lucide="users"></i><div class="n">12,400</div><div class="l">Students analyzed</div></div>
+      <div><i data-lucide="briefcase"></i><div class="n">480</div><div class="l">Partner internships</div></div>
+      <div><i data-lucide="target"></i><div class="n">92%</div><div class="l">Match accuracy</div></div>
+      <div><i data-lucide="trending-up"></i><div class="n">6 wks</div><div class="l">Avg. to job-ready</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sb-section" id="features">
+  <div class="sb-reveal" style="margin-bottom:40px;">
+    <span class="sb-eyebrow">Features</span>
+    <h2 style="font-size:var(--text-3xl);margin-top:10px;max-width:620px;">Everything you need to close the gap between campus and career.</h2>
+  </div>
+  <div class="sb-grid-3">
+    <div class="sb-feat sb-reveal"><div class="sb-feat-icon"><i data-lucide="brain-circuit" style="width:21px;height:21px"></i></div><h3>AI skill benchmarking</h3><p>Your skills scored against real Sri Lankan IT job postings and Adzuna listings.</p></div>
+    <div class="sb-feat sb-reveal"><div class="sb-feat-icon"><i data-lucide="route" style="width:21px;height:21px"></i></div><h3>Personalized skill gap report</h3><p>See exactly which skills close your biggest gaps first.</p></div>
+    <div class="sb-feat sb-reveal"><div class="sb-feat-icon"><i data-lucide="sparkles" style="width:21px;height:21px"></i></div><h3>Ready-first matching</h3><p>You only see internships you have a real shot at — ranked by fit.</p></div>
+    <div class="sb-feat sb-reveal"><div class="sb-feat-icon"><i data-lucide="file-up" style="width:21px;height:21px"></i></div><h3>Automatic CV reading</h3><p>Upload a CV and our NLP model extracts your skills — no manual tagging.</p></div>
+    <div class="sb-feat sb-reveal"><div class="sb-feat-icon"><i data-lucide="file-badge" style="width:21px;height:21px"></i></div><h3>Shareable skill report</h3><p>Export a snapshot of your strengths and progress.</p></div>
+    <div class="sb-feat sb-reveal"><div class="sb-feat-icon"><i data-lucide="building-2" style="width:21px;height:21px"></i></div><h3>Employer partnerships</h3><p>Matched directly with hiring partners across Colombo and beyond.</p></div>
+  </div>
+</section>
+
+<section class="sb-section" style="padding-top:30px;">
+  <div class="sb-cta-band sb-reveal">
+    <h2>Find out how ready you really are.</h2>
+    <p>Free for students. Your first skill analysis takes under two minutes.</p>
+    <a class="sb-btn sb-btn-secondary sb-btn-lg" href="auth.html">Analyze my skills — free <i data-lucide="arrow-right" style="width:19px;height:19px"></i></a>
+  </div>
+</section>
+
+<footer class="sb-footer">
+  <div class="sb-footer-inner">
+    <div>
+      <span class="sb-footer-brand">Skill<span style="color:var(--aqua-500)">Bridge</span></span>
+      <p style="max-width:280px;margin-top:10px;font-size:14px;line-height:1.6;">AI skill-gap analysis &amp; internship matching for Sri Lanka's IT undergraduates.</p>
+    </div>
+    <div class="sb-footer-cols">
+      <div><h4>Product</h4><div class="item"><a href="auth.html">Analyze</a></div><div class="item"><a href="auth.html">Skill gap report</a></div><div class="item"><a href="auth.html">Internships</a></div></div>
+      <div><h4>Company</h4><div class="item"><a href="#">About</a></div><div class="item"><a href="auth.html">Employers</a></div><div class="item"><a href="#">Contact</a></div></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/ui.js"></script>
+<script>
+  // Hero mock card: readiness ring + top skills (illustrative content only)
+  document.getElementById('heroRing').innerHTML =
+    SB.progressRing({ value: 78, size: 104, sublabel: 'Job-ready' }) +
+    `<div><div style="font-size:13px;color:var(--text-muted);font-weight:600;">Target role</div>
+     <div style="font-size:var(--text-lg);font-weight:700;">Frontend Engineer</div>
+     <span class="sb-badge sb-badge-success" style="margin-top:6px;"><span class="sb-dot"></span>24 internships matched</span></div>`;
+  document.getElementById('heroBars').innerHTML =
+    SB.progressBar({ label: 'React', value: 82, showLabel: true }) +
+    SB.progressBar({ label: 'Node.js', value: 64, showLabel: true, tone: 'accent' }) +
+    SB.progressBar({ label: 'SQL', value: 38, showLabel: true, tone: 'warning' });
+
+  // Scroll-reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.sb-reveal').forEach((el) => io.observe(el));
+
+  SB.icons();
+  SB.animateRings();
+</script>
+</body>
+</html>

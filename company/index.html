@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillBridge — Company</title>
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/components.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  .applicant-row { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--surface-card); }
+  .posting-row { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+  .bar-chart { display: flex; align-items: flex-end; gap: 18px; height: 180px; padding: 0 4px; }
+  .bar-chart .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .bar-chart .bar { width: 100%; max-width: 46px; background: var(--gradient-brand); border-radius: var(--radius-sm) var(--radius-sm) 0 0; transition: height .6s var(--ease-emph); }
+</style>
+</head>
+<body>
+
+<div class="sb-shell">
+  <aside class="sb-sidebar">
+    <div class="sb-sidebar-brand" style="padding-bottom:6px;">Skill<span class="accent">Bridge</span></div>
+    <span class="sb-badge sb-badge-accent sb-badge-solid sb-sidebar-badge">Company portal</span>
+    <div style="display:flex;align-items:center;gap:10px;padding:12px;margin:0 0 16px;border-radius:var(--radius-lg);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);">
+      <div class="sb-avatar sb-avatar-accent" style="width:38px;height:38px;font-size:14px;" id="sideAvatar">–</div>
+      <div style="min-width:0;"><div style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sideCompanyName">–</div><div style="font-size:11px;color:rgba(255,255,255,.6);">Company account</div></div>
+    </div>
+    <nav class="sb-nav" id="mainNav">
+      <button class="sb-nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span class="label">Dashboard</span></button>
+      <button class="sb-nav-item" data-view="post"><i data-lucide="plus"></i><span class="label">Post internship</span></button>
+      <button class="sb-nav-item" data-view="applicants"><i data-lucide="users"></i><span class="label">Applicants</span></button>
+    </nav>
+    <div class="sb-mt-auto">
+      <button class="sb-btn sb-btn-gradient sb-btn-full" data-view="post" id="postShortcutBtn"><i data-lucide="plus" style="width:17px;height:17px"></i>Post internship</button>
+      <button class="sb-sidebar-signout" id="signOutBtn"><i data-lucide="log-out" style="width:18px;height:18px"></i><span>Sign out</span></button>
+    </div>
+  </aside>
+
+  <div class="sb-main">
+    <header class="sb-topbar">
+      <div class="sb-topbar-title"><h1 id="viewTitle">Dashboard</h1><p id="viewSubtitle">Your postings and applicants at a glance.</p></div>
+      <button class="sb-icon-btn sb-icon-btn-secondary"><i data-lucide="bell" style="width:18px;height:18px"></i></button>
+      <div class="sb-avatar sb-avatar-accent sb-avatar-ring" style="width:40px;height:40px;font-size:15px;" id="topAvatar">–</div>
+    </header>
+
+    <main class="sb-content">
+
+      <!-- DASHBOARD -->
+      <section class="sb-view" data-view-panel="dashboard">
+        <div class="sb-card sb-card-raised" id="companyProfileCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h3 style="font-size:var(--text-lg);font-weight:700;">Company profile</h3>
+            <span style="font-size:12px;color:var(--text-muted);">Shown to students on internship listings</span>
+          </div>
+          <form id="companyProfileForm" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:end;">
+            <label class="sb-field"><span class="sb-field-label">Company name</span>
+              <span class="sb-field-wrap"><input type="text" id="companyNameInput" placeholder="e.g. Sysco LABS" required /></span></label>
+            <label class="sb-field"><span class="sb-field-label">Location</span>
+              <span class="sb-field-wrap"><input type="text" id="companyLocationInput" placeholder="e.g. Colombo" /></span></label>
+            <label class="sb-field"><span class="sb-field-label">Industry</span>
+              <span class="sb-field-wrap"><input type="text" id="companyIndustryInput" placeholder="e.g. Software" /></span></label>
+          </form>
+          <button type="submit" form="companyProfileForm" class="sb-btn sb-btn-secondary sb-btn-sm" style="margin-top:12px;">Save profile</button>
+        </div>
+        <div class="sb-grid-4" id="dashStats"></div>
+        <div class="sb-grid-1_5">
+          <div class="sb-card sb-card-raised">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <h3 style="font-size:var(--text-lg);font-weight:700;">Your postings</h3>
+              <button class="sb-btn sb-btn-ghost sb-btn-sm" data-view="applicants">View all</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;" id="postingsList"></div>
+          </div>
+          <div class="sb-card sb-card-raised">
+            <h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:16px;">Top matched applicants</h3>
+            <div style="display:flex;flex-direction:column;gap:14px;" id="topApplicantsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- POST INTERNSHIP -->
+      <section class="sb-view" data-view-panel="post" hidden style="max-width:940px;">
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start;">
+          <div class="sb-card sb-card-raised sb-card-lg">
+            <form id="postForm">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+                <label class="sb-field"><span class="sb-field-label">Internship title</span>
+                  <span class="sb-field-wrap"><input type="text" id="postTitle" placeholder="e.g. Frontend Engineer Intern" required /></span></label>
+                <label class="sb-field"><span class="sb-field-label">Location</span>
+                  <span class="sb-field-wrap"><input type="text" id="postLocation" placeholder="e.g. Colombo" required /></span></label>
+              </div>
+              <label style="display:block;">
+                <span style="display:block;margin-bottom:7px;font-size:var(--text-sm);font-weight:600;">Job description</span>
+                <textarea id="postDescription" class="sb-textarea" rows="9" placeholder="Describe the role and the skills you're looking for…"></textarea>
+              </label>
+              <div style="display:flex;gap:10px;margin-top:18px;">
+                <button type="submit" class="sb-btn sb-btn-primary"><i data-lucide="send" style="width:16px;height:16px"></i>Publish posting</button>
+                <button type="button" class="sb-btn sb-btn-secondary" id="saveDraftBtn">Save draft</button>
+              </div>
+            </form>
+          </div>
+          <div class="sb-card sb-card-raised sb-card-lg" style="position:sticky;top:20px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <i data-lucide="scan-line" style="width:18px;height:18px;color:var(--brand)"></i>
+              <h3 style="font-size:var(--text-lg);font-weight:700;">Required skills</h3>
+            </div>
+            <p style="color:var(--text-muted);font-size:13px;margin:0 0 16px;">Auto-extracted from your description as you type. These drive candidate matching.</p>
+            <div id="extractedSkillsBox"><span style="font-size:14px;color:var(--text-muted);">Start typing a description to detect skills.</span></div>
+            <div style="margin-top:18px;padding:12px;border-radius:var(--radius-md);background:var(--accent-subtle);display:flex;gap:10px;align-items:flex-start;">
+              <i data-lucide="lightbulb" style="width:18px;height:18px;color:var(--aqua-700);flex-shrink:0;margin-top:1px;"></i>
+              <div style="font-size:13px;color:var(--aqua-700);line-height:1.45;" id="extractHint">0 skills detected — we'll rank applicants by how many they match.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPLICANTS -->
+      <section class="sb-view" data-view-panel="applicants" hidden style="max-width:1000px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div class="sb-tabs sb-tabs-pill" id="applicantTabs">
+            <button class="sb-tab sb-tab-active" data-tab-value="all">All pending</button>
+            <button class="sb-tab" data-tab-value="strong">Strong match (≥70%)</button>
+          </div>
+          <span style="color:var(--text-muted);font-size:14px;" id="applicantsFilterLabel">Ranked by skill match</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px;" id="applicantsListEl"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="sb-dialog-backdrop" id="applicantDialog">
+  <div class="sb-dialog" style="max-width:520px;">
+    <div class="sb-dialog-head">
+      <h3 class="sb-dialog-title" id="applicantDialogTitle">Applicant</h3>
+      <button class="sb-dialog-close" onclick="SB.closeDialog('applicantDialog')"><i data-lucide="x" style="width:16px;height:16px"></i></button>
+    </div>
+    <p class="sb-dialog-desc" id="applicantDialogDesc"></p>
+    <div style="font-weight:700;font-size:14px;margin-bottom:8px;">Matched skills</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px;" id="applicantHaveTags"></div>
+    <div style="font-weight:700;font-size:14px;margin-bottom:8px;">Missing for this role</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;" id="applicantMissingTags"></div>
+    <div class="sb-dialog-footer">
+      <button class="sb-btn sb-btn-ghost" onclick="SB.closeDialog('applicantDialog')">Close</button>
+      <button class="sb-btn sb-btn-danger" id="rejectApplicantBtn"><i data-lucide="x" style="width:15px;height:15px"></i>Reject</button>
+      <button class="sb-btn sb-btn-primary" id="shortlistApplicantBtn"><i data-lucide="check" style="width:15px;height:15px"></i>Accept</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/ui.js"></script>
+<script type="module" src="../js/company.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+skill_id,skill_name,category,aliases,demand_level_lk,type
+SK001,Python,Programming Language,python;py,High,Technical
+SK002,Java,Programming Language,java,High,Technical
+SK003,JavaScript,Programming Language,js;javascript,High,Technical
+SK004,TypeScript,Programming Language,ts,High,Technical
+SK005,C#,Programming Language,c sharp;csharp,Medium,Technical
+SK006,C++,Programming Language,cpp,Medium,Technical
+SK007,C,Programming Language,c language,Medium,Technical
+SK008,PHP,Programming Language,php,Medium,Technical
+SK009,Kotlin,Programming Language,kotlin,Medium,Technical
+SK010,Dart,Programming Language,dart,Medium,Technical
+SK011,Go,Programming Language,golang,Low,Technical
+SK012,Swift,Programming Language,swift,Low,Technical
+SK013,R,Programming Language,r language,Low,Technical
+SK014,HTML,Web Frontend,html5,High,Technical
+SK015,CSS,Web Frontend,css3,High,Technical
+SK016,React,Web Frontend,reactjs;react.js,High,Technical
+SK017,Angular,Web Frontend,angularjs,Medium,Technical
+SK018,Vue.js,Web Frontend,vue;vuejs,Medium,Technical
+SK019,Bootstrap,Web Frontend,bootstrap 5,High,Technical
+SK020,Tailwind CSS,Web Frontend,tailwind,Medium,Technical
+SK021,Next.js,Web Frontend,nextjs,Medium,Technical
+SK022,jQuery,Web Frontend,jquery,Low,Technical
+SK023,Node.js,Web Backend,nodejs;node,High,Technical
+SK024,Express.js,Web Backend,express,High,Technical
+SK025,Spring Boot,Web Backend,spring,High,Technical
+SK026,Django,Web Backend,django,Medium,Technical
+SK027,Flask,Web Backend,flask,Medium,Technical
+SK028,FastAPI,Web Backend,fast api,Medium,Technical
+SK029,Laravel,Web Backend,laravel,Medium,Technical
+SK030,ASP.NET,Web Backend,asp.net core;.net,Medium,Technical
+SK031,REST API,Web Backend,rest;restful api,High,Technical
+SK032,GraphQL,Web Backend,graphql,Low,Technical
+SK033,Android,Mobile,android development,High,Technical
+SK034,Flutter,Mobile,flutter,High,Technical
+SK035,React Native,Mobile,react-native,Medium,Technical
+SK036,iOS,Mobile,ios development,Low,Technical
+SK037,Android Studio,Mobile,android studio ide,High,Technical
+SK038,MySQL,Database,my sql,High,Technical
+SK039,PostgreSQL,Database,postgres,Medium,Technical
+SK040,MongoDB,Database,mongo,High,Technical
+SK041,Firebase,Database,firebase firestore;firestore,High,Technical
+SK042,SQL Server,Database,mssql;microsoft sql server,Medium,Technical
+SK043,SQLite,Database,sqlite3,Medium,Technical
+SK044,Oracle,Database,oracle db,Low,Technical
+SK045,Redis,Database,redis cache,Low,Technical
+SK046,AWS,Cloud & DevOps,amazon web services,High,Technical
+SK047,Azure,Cloud & DevOps,microsoft azure,Medium,Technical
+SK048,Google Cloud,Cloud & DevOps,gcp;google cloud platform,Medium,Technical
+SK049,Docker,Cloud & DevOps,docker containers,High,Technical
+SK050,Kubernetes,Cloud & DevOps,k8s,Low,Technical
+SK051,CI/CD,Cloud & DevOps,continuous integration,Medium,Technical
+SK052,Jenkins,Cloud & DevOps,jenkins pipeline,Low,Technical
+SK053,Linux,Cloud & DevOps,ubuntu;linux administration,Medium,Technical
+SK054,Machine Learning,Data Science & ML,ml,High,Technical
+SK055,Deep Learning,Data Science & ML,dl,Medium,Technical
+SK056,NLP,Data Science & ML,natural language processing,Medium,Technical
+SK057,TensorFlow,Data Science & ML,tensorflow 2,Medium,Technical
+SK058,PyTorch,Data Science & ML,pytorch,Medium,Technical
+SK059,scikit-learn,Data Science & ML,sklearn,Medium,Technical
+SK060,Pandas,Data Science & ML,pandas library,High,Technical
+SK061,NumPy,Data Science & ML,numpy library,High,Technical
+SK062,Power BI,Data Science & ML,powerbi,Medium,Technical
+SK063,Tableau,Data Science & ML,tableau desktop,Low,Technical
+SK064,Data Analysis,Data Science & ML,data analytics,High,Technical
+SK065,Computer Vision,Data Science & ML,opencv,Low,Technical
+SK066,Git,Tools & Practices,git version control,High,Technical
+SK067,GitHub,Tools & Practices,github,High,Technical
+SK068,Agile,Tools & Practices,agile methodology;scrum,High,Technical
+SK069,Jira,Tools & Practices,jira software,Medium,Technical
+SK070,Figma,Tools & Practices,figma design,Medium,Technical
+SK071,Postman,Tools & Practices,postman api testing,Medium,Technical
+SK072,Selenium,Tools & Practices,selenium webdriver,Medium,Technical
+SK073,JUnit,Tools & Practices,junit testing,Low,Technical
+SK074,UML,Tools & Practices,uml diagrams,Medium,Technical
+SK075,OOP,Tools & Practices,object oriented programming,High,Technical
+SK076,Network Security,Cyber Security & Networking,cybersecurity basics,Medium,Technical
+SK077,Ethical Hacking,Cyber Security & Networking,penetration testing,Low,Technical
+SK078,CCNA,Cyber Security & Networking,cisco ccna,Medium,Technical
+SK079,Wireshark,Cyber Security & Networking,packet analysis,Low,Technical
+SK080,Cryptography,Cyber Security & Networking,encryption,Low,Technical
+SK081,Manual Testing,QA & Testing,software testing,High,Technical
+SK082,Automation Testing,QA & Testing,test automation,Medium,Technical
+SK083,API Testing,QA & Testing,api test,Medium,Technical
+SK084,Test Cases,QA & Testing,test case design,Medium,Technical
+SK085,Communication,Soft Skill,,High,Soft
+SK086,Teamwork,Soft Skill,,High,Soft
+SK087,Problem Solving,Soft Skill,,High,Soft
+SK088,Time Management,Soft Skill,,High,Soft
+SK089,Leadership,Soft Skill,,High,Soft
+SK090,Critical Thinking,Soft Skill,,High,Soft
+SK091,Presentation Skills,Soft Skill,,High,Soft
+SK092,Adaptability,Soft Skill,,High,Soft

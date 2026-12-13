@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillBridge — Student</title>
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/components.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  .sb-uploader {
+    border: 2px dashed var(--border-strong); border-radius: var(--radius-lg); padding: 38px 24px;
+    text-align: center; background: var(--surface-sunken); transition: border-color var(--dur-base) var(--ease-out);
+  }
+  .sb-uploader.drag { border-color: var(--brand); }
+  .sb-uploader-icon { width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 14px; background: var(--brand-subtle); color: var(--brand); display: flex; align-items: center; justify-content: center; }
+  .sb-cv-file-row { margin-top: 18px; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); background: var(--surface-sunken); }
+  .job-card { position: relative; }
+  .job-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+  .job-match-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .job-match-num { font-family: var(--font-mono); font-size: 26px; font-weight: 600; color: var(--brand); }
+  .rec-item { display: flex; gap: 12px; align-items: center; }
+  .rec-icon { width: 38px; height: 38px; border-radius: var(--radius-md); flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--surface-sunken); color: var(--brand); }
+  .gap-target-marker { position: relative; }
+  .learning-step { display: flex; gap: 14px; }
+  .learning-dot { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 13px; font-weight: 600; flex-shrink: 0; }
+  .linked-acct-row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); background: var(--surface-sunken); }
+</style>
+</head>
+<body>
+
+<div class="sb-shell">
+  <aside class="sb-sidebar">
+    <div class="sb-sidebar-brand">Skill<span class="accent">Bridge</span></div>
+    <nav class="sb-nav" id="mainNav">
+      <button class="sb-nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span class="label">Dashboard</span></button>
+      <button class="sb-nav-item" data-view="cv"><i data-lucide="file-up"></i><span class="label">Upload CV</span></button>
+      <button class="sb-nav-item" data-view="gaps"><i data-lucide="target"></i><span class="label">Skill gaps</span><span class="sb-badge sb-badge-accent sb-badge-solid" style="height:20px">3</span></button>
+      <button class="sb-nav-item" data-view="internships"><i data-lucide="briefcase"></i><span class="label">Internships</span><span class="sb-badge sb-badge-accent sb-badge-solid" style="height:20px" id="navMatchCount">–</span></button>
+      <button class="sb-nav-item" data-view="profile"><i data-lucide="user"></i><span class="label">Profile</span></button>
+    </nav>
+    <div class="sb-sidebar-card">
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px;">Career readiness</div>
+      <div style="font-family:var(--font-mono);font-size:30px;font-weight:600;color:var(--aqua-500);line-height:1;" id="readinessScore">–</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.6);margin-top:4px;">Based on your skill gap</div>
+    </div>
+    <button class="sb-sidebar-signout" id="signOutBtn"><i data-lucide="log-out" style="width:18px;height:18px"></i><span>Sign out</span></button>
+  </aside>
+
+  <div class="sb-main">
+    <header class="sb-topbar">
+      <div class="sb-topbar-title">
+        <h1 id="viewTitle">Welcome back</h1>
+        <p id="viewSubtitle">Here's where you stand today.</p>
+      </div>
+      <button class="sb-icon-btn sb-icon-btn-secondary"><i data-lucide="bell" style="width:18px;height:18px"></i></button>
+      <div class="sb-avatar sb-avatar-brand sb-avatar-ring" style="width:40px;height:40px;font-size:15px;" id="topAvatar">–</div>
+    </header>
+
+    <main class="sb-content">
+
+      <!-- DASHBOARD -->
+      <section class="sb-view" data-view-panel="dashboard">
+        <div class="sb-card sb-card-brand sb-card-lg" style="overflow:hidden;">
+          <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;">
+            <div style="flex:1 1 340px;min-width:0;">
+              <span class="sb-eyebrow" style="color:rgba(255,255,255,.85);white-space:nowrap;">Skill gap report · ready</span>
+              <h2 style="color:#fff;font-size:var(--text-3xl);margin:10px 0 8px;" id="dashHeadline">You're getting ready.</h2>
+              <p style="color:rgba(255,255,255,.85);margin:0 0 20px;line-height:1.5;max-width:460px;" id="dashSub">Upload your CV to see your personalised skill gap and matches.</p>
+              <button class="sb-btn sb-btn-secondary" id="viewGapsBtn">View my gaps <i data-lucide="arrow-right" style="width:18px;height:18px"></i></button>
+            </div>
+            <div style="flex-shrink:0;background:rgba(255,255,255,.12);border-radius:50%;padding:12px;" id="dashRing"></div>
+          </div>
+        </div>
+        <div class="sb-grid-2">
+          <div class="sb-card sb-card-raised" id="statMatches"></div>
+          <div class="sb-card sb-card-raised" id="statGaps"></div>
+        </div>
+        <div class="sb-grid-1_4">
+          <div class="sb-card sb-card-raised">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+              <h3 style="font-size:var(--text-lg);font-weight:700;">Your top skills</h3>
+              <span class="sb-badge sb-badge-brand">Updated today</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px;" id="topSkillsBars"></div>
+          </div>
+          <div class="sb-card sb-card-raised">
+            <h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:16px;">Recommended next</h3>
+            <div style="display:flex;flex-direction:column;gap:14px;" id="recommendedNext"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CV UPLOAD -->
+      <section class="sb-view" data-view-panel="cv" hidden>
+        <div class="sb-grid-2" style="align-items:start;">
+          <div class="sb-card sb-card-raised sb-card-lg">
+            <span class="sb-eyebrow">Step 1</span>
+            <h3 style="font-size:var(--text-xl);margin:8px 0 4px;">Upload your CV</h3>
+            <p style="color:var(--text-muted);font-size:14px;margin:0 0 18px;">We'll read it with our trained spaCy NER model and pull out your skills automatically. PDF only.</p>
+            <div class="sb-uploader" id="dropZone">
+              <div class="sb-uploader-icon"><i data-lucide="file-up" style="width:26px;height:26px"></i></div>
+              <div style="font-weight:700;margin-bottom:4px;">Drop your CV here</div>
+              <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">or browse from your device</div>
+              <button class="sb-btn sb-btn-secondary sb-btn-sm" id="chooseFileBtn"><i data-lucide="folder-open" style="width:15px;height:15px"></i>Choose file</button>
+              <input type="file" id="cvFileInput" accept=".pdf" style="display:none" />
+            </div>
+            <div id="cvFileRow"></div>
+            <button class="sb-btn sb-btn-primary sb-btn-full" style="margin-top:18px;" id="extractBtn" disabled>
+              <i data-lucide="scan-line" style="width:17px;height:17px"></i><span id="extractBtnLabel">Extract my skills</span>
+            </button>
+          </div>
+          <div class="sb-card sb-card-raised sb-card-lg" style="min-height:300px;">
+            <span class="sb-eyebrow">Step 2</span>
+            <h3 style="font-size:var(--text-xl);margin:8px 0 4px;">Skills we found</h3>
+            <p style="color:var(--text-muted);font-size:14px;margin:0 0 18px;">Extracted by our spaCy NER model, trained on the Kaggle Resume Entities dataset.</p>
+            <div id="extractResult">
+              <div style="text-align:center;padding:40px 0;color:var(--text-muted);">
+                <i data-lucide="sparkles" style="width:30px;height:30px;opacity:.5"></i>
+                <p style="margin-top:10px;font-size:14px;">Upload a CV and extract to see your skills here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILL GAP -->
+      <section class="sb-view" data-view-panel="gaps" hidden style="max-width:1000px;">
+        <div class="sb-tabs sb-tabs-pill" id="gapTabs">
+          <button class="sb-tab sb-tab-active" data-tab-value="gaps">Skill gaps <span class="sb-tab-count" id="gapCountBadge">0</span></button>
+          <button class="sb-tab" data-tab-value="strong">Your strengths <span class="sb-tab-count" id="strongCountBadge">0</span></button>
+          <button class="sb-tab" data-tab-value="plan">Learning plan</button>
+        </div>
+        <div data-gap-panel="gaps" style="display:flex;flex-direction:column;gap:16px;margin-top:20px;" id="gapsList"></div>
+        <div data-gap-panel="strong" style="display:none;margin-top:20px;">
+          <div class="sb-card sb-card-raised">
+            <h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:6px;">Skills you're already strong in</h3>
+            <p style="color:var(--text-muted);font-size:14px;margin:0 0 18px;">These meet the bar for your target roles. Lead with them in applications.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;" id="strongSkillsTags"></div>
+          </div>
+        </div>
+        <div data-gap-panel="plan" style="display:none;margin-top:20px;">
+          <div class="sb-card sb-card-raised">
+            <h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:18px;">Your learning plan</h3>
+            <div style="display:flex;flex-direction:column;" id="learningPlan"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERNSHIPS -->
+      <section class="sb-view" data-view-panel="internships" hidden style="max-width:1000px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div class="sb-tabs sb-tabs-pill" id="internshipTabs">
+            <button class="sb-tab sb-tab-active" data-tab-value="all">All</button>
+            <button class="sb-tab" data-tab-value="frontend">Frontend</button>
+            <button class="sb-tab" data-tab-value="fullstack">Full-stack</button>
+            <button class="sb-tab" data-tab-value="best">Best match</button>
+          </div>
+          <span style="color:var(--text-muted);font-size:14px;">Showing <b style="color:var(--text-primary)" id="internshipCount">0</b> matches</span>
+        </div>
+        <div class="sb-grid-2" style="margin-top:20px;" id="internshipsGrid"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="sb-view" data-view-panel="profile" hidden style="max-width:1000px;">
+        <div style="display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start;">
+          <div class="sb-card sb-card-raised" style="text-align:center;">
+            <div class="sb-avatar sb-avatar-brand sb-avatar-ring" style="width:92px;height:92px;font-size:34px;margin:0 auto 14px;" id="profAvatar">–</div>
+            <h3 style="font-size:var(--text-xl);font-weight:800;" id="profName">–</h3>
+            <p style="color:var(--text-muted);font-size:14px;margin:4px 0 16px;" id="profSub">–</p>
+            <div style="display:flex;justify-content:center;gap:8px;margin-bottom:18px;flex-wrap:wrap;">
+              <span class="sb-badge sb-badge-brand"><span class="sb-dot"></span>Open to internships</span>
+            </div>
+            <div style="padding:16px 0;border-top:1px solid var(--border-subtle);display:flex;justify-content:center;" id="profRing"></div>
+            <button class="sb-btn sb-btn-secondary sb-btn-full" id="exportReportBtn"><i data-lucide="download" style="width:16px;height:16px"></i>Export skill report</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="sb-card sb-card-raised">
+              <h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:16px;">Profile details</h3>
+              <form id="profileForm" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <label class="sb-field"><span class="sb-field-label">Full name</span>
+                  <span class="sb-field-wrap"><input type="text" id="profNameInput" /></span></label>
+                <label class="sb-field"><span class="sb-field-label">Email</span>
+                  <span class="sb-field-wrap"><span class="sb-field-icon"><i data-lucide="mail" style="width:17px;height:17px"></i></span><input type="email" id="profEmailInput" disabled /></span></label>
+                <label class="sb-field" style="grid-column:1 / -1;"><span class="sb-field-label">University</span>
+                  <span class="sb-field-wrap"><input type="text" id="profEducationInput" placeholder="e.g. University of Moratuwa" /></span></label>
+                <div style="grid-column:1 / -1;">
+                  <button type="submit" class="sb-btn sb-btn-primary">Save changes</button>
+                </div>
+              </form>
+            </div>
+            <div class="sb-card sb-card-raised">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <h3 style="font-size:var(--text-lg);font-weight:700;">Skills</h3>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" id="profileSkillTags"></div>
+              <p style="color:var(--text-muted);font-size:13px;margin-top:12px;">Skills are added automatically when you upload a CV on the <a href="#" data-nav-link="cv">Upload CV</a> page.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="sb-dialog-backdrop" id="applyDialog">
+  <div class="sb-dialog" style="max-width:480px;">
+    <div class="sb-dialog-head">
+      <h3 class="sb-dialog-title" id="applyDialogTitle">Apply</h3>
+      <button class="sb-dialog-close" onclick="SB.closeDialog('applyDialog')"><i data-lucide="x" style="width:16px;height:16px"></i></button>
+    </div>
+    <p class="sb-dialog-desc" id="applyDialogDesc"></p>
+    <div class="sb-dialog-footer">
+      <button class="sb-btn sb-btn-ghost" onclick="SB.closeDialog('applyDialog')">Cancel</button>
+      <button class="sb-btn sb-btn-primary" id="sendApplicationBtn">Send application <i data-lucide="send" style="width:16px;height:16px"></i></button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/ui.js"></script>
+<script type="module" src="../js/student.js"></script>
+</body>
+</html>
